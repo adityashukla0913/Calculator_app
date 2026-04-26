@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base app theme — Compose handles all Material3 theming.
+         This XML theme is only required by the manifest and splash screen. -->
+    <style name="Theme.CalcPro" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="android:statusBarColor">@color/background_light</item>
+        <item name="android:navigationBarColor">@color/background_light</item>
+    </style>
+
+    <!-- Splash screen theme using the Android 12+ SplashScreen API -->
+    <style name="Theme.CalcPro.SplashScreen" parent="Theme.SplashScreen">
+        <!-- Icon shown on splash screen — use your app icon -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <!-- Background color of the splash screen -->
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <!-- Duration the icon animation plays (max 1000ms) -->
+        <item name="windowSplashScreenAnimationDuration">600</item>
+        <!-- Theme to switch to after splash finishes -->
+        <item name="postSplashScreenTheme">@style/Theme.CalcPro</item>
+    </style>
+</resources>

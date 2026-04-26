@@ -1,0 +1,35 @@
+# Android Studio / IntelliJ
+.gradle/
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Build outputs
+build/
+app/build/
+
+# Release signing — NEVER commit these
+*.jks
+*.keystore
+release/
+
+# Generated files
+app/src/main/assets/
+app/src/androidTest/
+gen/
+
+# OS files
+Thumbs.db
+ehthumbs.db
+
+# ProGuard mapping (keep for crash deobfuscation, but usually gitignored)
+# app/build/outputs/mapping/
+
+# Gradle wrapper jar (keep gradlew scripts, exclude jar)
+gradle/wrapper/gradle-wrapper.jar

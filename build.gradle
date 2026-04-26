@@ -1,0 +1,13 @@
+// Top-level build file for CalcPro Calculator App
+buildscript {
+    ext {
+        compose_bom_version = '2024.02.00'
+        kotlin_version = '1.9.22'
+    }
+}
+
+plugins {
+    id 'com.android.application' version '8.13.2' apply false
+    id 'com.android.library' version '8.13.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+}

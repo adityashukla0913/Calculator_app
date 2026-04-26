@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CalcPro</string>
+    <string name="app_description">Smart Calculator</string>
+
+    <!-- Accessibility labels -->
+    <string name="btn_all_clear">All Clear</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_backspace">Backspace</string>
+    <string name="btn_divide">Divide</string>
+    <string name="btn_multiply">Multiply</string>
+    <string name="btn_subtract">Subtract</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_equals">Equals</string>
+    <string name="btn_decimal">Decimal point</string>
+    <string name="btn_percent">Percent</string>
+    <string name="btn_square">Square</string>
+    <string name="btn_sqrt">Square root</string>
+    <string name="btn_toggle_sign">Toggle positive/negative</string>
+
+    <!-- UI strings -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No calculations yet</string>
+    <string name="history_clear">Clear all history</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="settings_sound">Sound</string>
+    <string name="error_divide_zero">Cannot divide by zero</string>
+    <string name="error_sqrt_negative">Square root of negative number</string>
+</resources>

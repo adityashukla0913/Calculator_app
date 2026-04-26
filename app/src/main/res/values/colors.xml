@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme background — used in themes.xml and splash screen -->
+    <color name="background_light">#F5F5F7</color>
+    <color name="splash_background">#F5F5F7</color>
+    <color name="primary_blue">#007AFF</color>
+</resources>
