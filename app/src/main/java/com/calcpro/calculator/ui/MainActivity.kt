@@ -52,12 +52,16 @@ class MainActivity : ComponentActivity() {
                     // Main layout: calculator fills screen, banner ad at the very bottom
                     Column(modifier = Modifier.fillMaxSize()) {
                         // Calculator UI takes all available space
-                        Box(modifier = Modifier.weight(1f)) {
-                            CalculatorScreen()
-                        }
+                        CalculatorScreen(
+                            modifier = Modifier.weight(1f)
+                        )
 
                         // AdMob banner at the bottom — remove this if you don't want ads
-                        BannerAd()
+                        BannerAd(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .navigationBarsPadding()
+                        )
                     }
                 }
             }

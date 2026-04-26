@@ -24,7 +24,7 @@ fun BannerAd(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(60.dp),
+            .height(56.dp),
         contentAlignment = Alignment.Center
     ) {
         AndroidView(

@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalculatorScreen(
+    modifier: Modifier = Modifier,
     viewModel: CalculatorViewModel = viewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -74,10 +75,10 @@ fun CalculatorScreen(
 
     // ── Main Screen Layout ────────────────────────────────────────────────────
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .systemBarsPadding()
+            .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
     ) {
         // Top action bar
         Row(
@@ -116,7 +117,7 @@ fun CalculatorScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
-                .padding(bottom = 16.dp)
+                .padding(bottom = 8.dp)
         )
     }
 }
@@ -142,7 +143,7 @@ private fun ButtonGrid(
     onAction: (CalculatorAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val buttonSpacing = 10.dp
+    val buttonSpacing = 8.dp
 
     Column(
         modifier = modifier,
@@ -157,7 +158,7 @@ private fun ButtonGrid(
                 symbol = "√",
                 modifier = Modifier
                     .weight(1f)
-                    .aspectRatio(1f),
+                    .aspectRatio(1.1f),
                 buttonType = ButtonType.FUNCTION,
                 fontSize = 24.sp,
                 contentDescription = "Square root"
@@ -167,7 +168,7 @@ private fun ButtonGrid(
                 symbol = "x²",
                 modifier = Modifier
                     .weight(1f)
-                    .aspectRatio(1f),
+                    .aspectRatio(1.1f),
                 buttonType = ButtonType.FUNCTION,
                 fontSize = 22.sp,
                 contentDescription = "Square"
@@ -177,7 +178,7 @@ private fun ButtonGrid(
                 symbol = "⌫",
                 modifier = Modifier
                     .weight(1f)
-                    .aspectRatio(1f),
+                    .aspectRatio(1.1f),
                 buttonType = ButtonType.SPECIAL,
                 fontSize = 22.sp,
                 contentDescription = "Backspace"
@@ -194,7 +195,7 @@ private fun ButtonGrid(
         ) {
             CalculatorButton(
                 symbol = "AC",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.SPECIAL,
                 fontSize = 20.sp,
                 contentDescription = "All clear"
@@ -202,7 +203,7 @@ private fun ButtonGrid(
 
             CalculatorButton(
                 symbol = "+/-",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.SPECIAL,
                 fontSize = 20.sp,
                 contentDescription = "Toggle sign"
@@ -210,7 +211,7 @@ private fun ButtonGrid(
 
             CalculatorButton(
                 symbol = "%",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.SPECIAL,
                 fontSize = 24.sp,
                 contentDescription = "Percent"
@@ -218,7 +219,7 @@ private fun ButtonGrid(
 
             CalculatorButton(
                 symbol = "÷",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.OPERATOR,
                 fontSize = 28.sp,
                 contentDescription = "Divide"
@@ -233,13 +234,13 @@ private fun ButtonGrid(
             listOf(7, 8, 9).forEach { digit ->
                 CalculatorButton(
                     symbol = digit.toString(),
-                    modifier = Modifier.weight(1f).aspectRatio(1f),
+                    modifier = Modifier.weight(1f).aspectRatio(1.1f),
                     buttonType = ButtonType.NUMBER
                 ) { onAction(CalculatorAction.Number(digit)) }
             }
             CalculatorButton(
                 symbol = "×",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.OPERATOR,
                 fontSize = 28.sp,
                 contentDescription = "Multiply"
@@ -254,13 +255,13 @@ private fun ButtonGrid(
             listOf(4, 5, 6).forEach { digit ->
                 CalculatorButton(
                     symbol = digit.toString(),
-                    modifier = Modifier.weight(1f).aspectRatio(1f),
+                    modifier = Modifier.weight(1f).aspectRatio(1.1f),
                     buttonType = ButtonType.NUMBER
                 ) { onAction(CalculatorAction.Number(digit)) }
             }
             CalculatorButton(
                 symbol = "−",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.OPERATOR,
                 fontSize = 28.sp,
                 contentDescription = "Subtract"
@@ -275,13 +276,13 @@ private fun ButtonGrid(
             listOf(1, 2, 3).forEach { digit ->
                 CalculatorButton(
                     symbol = digit.toString(),
-                    modifier = Modifier.weight(1f).aspectRatio(1f),
+                    modifier = Modifier.weight(1f).aspectRatio(1.1f),
                     buttonType = ButtonType.NUMBER
                 ) { onAction(CalculatorAction.Number(digit)) }
             }
             CalculatorButton(
                 symbol = "+",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.OPERATOR,
                 fontSize = 28.sp,
                 contentDescription = "Add"
@@ -298,14 +299,14 @@ private fun ButtonGrid(
                 symbol = "0",
                 modifier = Modifier
                     .weight(2f)
-                    .aspectRatio(2f),   // 2:1 aspect ratio for wide button
+                    .aspectRatio(2.2f),   // Slightly flatter for better fit
                 buttonType = ButtonType.NUMBER,
                 contentDescription = "Zero"
             ) { onAction(CalculatorAction.Number(0)) }
 
             CalculatorButton(
                 symbol = ".",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.NUMBER,
                 fontSize = 30.sp,
                 contentDescription = "Decimal point"
@@ -313,7 +314,7 @@ private fun ButtonGrid(
 
             CalculatorButton(
                 symbol = "=",
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                modifier = Modifier.weight(1f).aspectRatio(1.1f),
                 buttonType = ButtonType.OPERATOR,
                 fontSize = 28.sp,
                 contentDescription = "Equals"
